@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131b"><title>Detachment Companion</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#10131b;color:#f2f4f8;font:16px system-ui,sans-serif;padding:22px;line-height:1.5}
+main{max-width:650px;margin:auto}h1{font-size:27px;margin:8px 0}h2{font-size:19px;margin:0 0 12px}
+p,.muted{color:#b6bdcc}.card{background:#1b2130;border:1px solid #30394c;border-radius:16px;padding:17px;margin:16px 0}
+label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #30394c}label:last-child{border:0}
+input[type=checkbox]{width:19px;height:19px;accent-color:#9c8cff;margin-top:3px}
+textarea{width:100%;min-height:120px;background:#111725;color:#fff;border:1px solid #46516a;border-radius:10px;padding:12px;font:inherit}
+button{background:#9c8cff;color:#171326;border:0;border-radius:10px;padding:11px 16px;font-weight:700;margin-top:10px}
+.note{border-left:3px solid #9c8cff;padding:8px 12px;background:#25213a;border-radius:6px}
+small{color:#8f9ab0}
+</style></head><body><main>
+<p class="muted">A small daily reset • private and offline</p><h1>Detachment Companion</h1>
+<p>You can care about someone without making your whole day depend on their replies.</p>
+<section class="card"><h2>Today's reset</h2><div id="checks">
+<label><input type="checkbox" data-k="1"> I won't check their online status or last seen.</label>
+<label><input type="checkbox" data-k="2"> I won't send messages just to ease my anxiety.</label>
+<label><input type="checkbox" data-k="3"> I'll reply naturally instead of playing timing games.</label>
+<label><input type="checkbox" data-k="4"> I'll spend time on study, friends, family, or a hobby.</label>
+<label><input type="checkbox" data-k="5"> I'll respect their boundaries and my own feelings.</label>
+<label><input type="checkbox" data-k="6"> I won't reread old chats looking for hidden meanings.</label>
+</div><small id="progress">0 of 6 completed today</small></section>
+<section class="card"><h2>When they suddenly become affectionate</h2>
+<div class="note">Pause. Be kind, but don't rush back into emotional dependence or assume their feelings have changed. Respect what they've clearly said before. Look for direct, consistent communication—not one warm message.</div></section>
+<section class="card"><h2>Quick journal</h2><p class="muted">Write what you're feeling. This stays on this phone in this app's local storage.</p>
+<textarea id="journal" placeholder="What am I feeling right now? What do I need today?"></textarea><button id="save">Save note</button> <small id="saved"></small></section>
+<section class="card"><h2>Remember</h2><p>You don't have to stop caring overnight. Just stop abandoning your own peace to keep a conversation going.</p></section>
+</main>
+<script>
+const boxes=[...document.querySelectorAll('input[type=checkbox]')];
+function today(){return new Date().toISOString().slice(0,10)}
+function refresh(){let n=0;boxes.forEach(b=>{b.checked=localStorage.getItem('dc-'+today()+'-'+b.dataset.k)==='1';if(b.checked)n++});document.getElementById('progress').textContent=n+' of 6 completed today'}
+boxes.forEach(b=>b.addEventListener('change',()=>{localStorage.setItem('dc-'+today()+'-'+b.dataset.k,b.checked?'1':'0');refresh()}));
+const journal=document.getElementById('journal');journal.value=localStorage.getItem('dc-journal')||'';
+document.getElementById('save').addEventListener('click',()=>{localStorage.setItem('dc-journal',journal.value);document.getElementById('saved').textContent='Saved on this phone.'});
+refresh();
+</script></body></html>
